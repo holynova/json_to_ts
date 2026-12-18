@@ -10,6 +10,7 @@ import {
 import CopyBox from "../../../common/components/CopyBox";
 import CodeDownloader from "../../../common/components/CodeDownloader";
 import { Button } from "antd";
+import { useLang } from "../../../i18n";
 
 // import  {log} from ''
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
 }
 
 const CodeBox: React.FC<Props> = (props: Props) => {
+  const { t } = useLang();
   // const [loading, setLoading] = useState(false)
   const output =
     typeof props?.data === "string"
@@ -31,7 +33,7 @@ const CodeBox: React.FC<Props> = (props: Props) => {
     <div className="CodeBox">
       <div className="button-part">
         <CopyBox text={output}>
-          <Button type="link">复制</Button>
+          <Button type="link">{t.copy}</Button>
         </CopyBox>
         <CodeDownloader
           data={output}

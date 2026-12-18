@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import download from "downloadjs";
 import { Button } from "antd";
+import { useLang } from "../../i18n";
 // import {} from "antd";
 // import './CodeDownloader.less'
 // import  {log} from ''
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const CodeDownloader: React.FC<Props> = (props: Props) => {
+  const { t } = useLang();
   // const [loading, setLoading] = useState(false)
   const startDownload = useCallback(() => {
     let data =
@@ -30,7 +32,7 @@ const CodeDownloader: React.FC<Props> = (props: Props) => {
     <div className="CodeDownloader">
       {/* <h3>CodeDownloader</h3> */}
       <Button type="link" onClick={startDownload}>
-        {`${props?.prefix || "下载"} ${props?.fileName || "文件"}`}
+        {`${props?.prefix || t.download} ${props?.fileName || t.file}`}
       </Button>
     </div>
   );

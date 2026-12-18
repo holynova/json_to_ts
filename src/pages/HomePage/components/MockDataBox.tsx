@@ -8,6 +8,7 @@ import React, {
 import { Converter } from "../../../utils/convert";
 import CodeBox from "./CodeBox";
 import { Button } from "antd";
+import { useLang } from "../../../i18n";
 // import {} from "antd";
 // import './MockDataBox.less'
 // import  {log} from ''
@@ -19,6 +20,7 @@ interface Props {
 
 const converter = new Converter({});
 const MockDataBox: React.FC<Props> = (props: Props) => {
+  const { t } = useLang();
   // const [loading, setLoading] = useState(false)
   const [output, setOutput] = useState(false);
 
@@ -35,7 +37,7 @@ const MockDataBox: React.FC<Props> = (props: Props) => {
     <div className="MockDataBox">
       <div className="button-part">
         <Button type="link" onClick={refresh}>
-          重新生成
+          {t.regenerate}
         </Button>
       </div>
 
