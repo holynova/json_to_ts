@@ -1,0 +1,8 @@
+{
+  "name": "json-to-ts",
+  "compatibility_date": "2026-10-09",
+  "workers_dev": false,
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" },
+  "build": { "command": "pnpm run build" },
+  "routes": [{ "pattern": "json-to-ts.xiaosang.cc", "custom_domain": true }]
+}
