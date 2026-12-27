@@ -8,6 +8,7 @@ import React, {
 // import { messsage} from "antd";
 import show from "../../utils/show";
 import { CopyToClipboard } from "react-copy-to-clipboard";
+import { useLang } from "../../i18n";
 
 // const show = messsage
 
@@ -20,16 +21,17 @@ interface Props {
 }
 
 const CopyBox: React.FC<Props> = (props: Props) => {
+  const { t } = useLang();
   return (
     <CopyToClipboard
       text={props?.text}
       onCopy={() => {
         if (props?.text) {
-          show.success(props?.successMessage || "复制成功");
+          show.success(props?.successMessage || t.copied);
         }
       }}
     >
-      {props.children || <span>复制</span>}
+      {props.children || <span>{t.copy}</span>}
       {/* <span>复制</span> */}
     </CopyToClipboard>
   );

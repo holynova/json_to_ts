@@ -9,7 +9,10 @@ import { CopyToClipboard } from "react-copy-to-clipboard";
 import JSONInput from "react-json-editor-ajrm";
 
 //@ts-ignore
-import locale from "react-json-editor-ajrm/locale/zh-cn";
+import localeZh from "react-json-editor-ajrm/locale/zh-cn";
+// @ts-ignore
+import localeEn from "react-json-editor-ajrm/locale/en";
+import { useLang } from "../../i18n";
 
 const convertJsonToTypeScript = convert;
 const styles: { [key: string]: CSS.Properties } = {
@@ -59,8 +62,9 @@ function addExportPrefix(str: string) {
 }
 
 const HomePage: React.FC<Props> = (props: Props) => {
+  const { lang, t } = useLang();
   const [inputData, setInputData] = useState<InputData>(blank);
-  const [error, setError] = useState("");
+  const [hasError, setHasError] = useState(false);
   const [loading, setLoading] = useState(false);
   // const [input, setInput] = useState<object | any[]>(sampleData2);
   const [outputStr, setOutputStr] = useState("");
@@ -69,7 +73,7 @@ const HomePage: React.FC<Props> = (props: Props) => {
 
   useEffect(() => {
     if (inputData.error) {
-      setOutputStr("输入有错误, 请修改");
+      setOutputStr(t.invalidJson);
       return;
     }
     if (inputData?.jsObject) {
@@ -78,11 +82,11 @@ const HomePage: React.FC<Props> = (props: Props) => {
       setOutputStr(res);
       console.timeEnd("convert");
     }
-  }, [inputData]);
+  }, [inputData, lang]);
 
   const inputPart = (
     <div className="input">
-      <h3>输入</h3>
+      <h3>{t.input}</h3>
       <div className="button-part">
         <div
           className="btn"
@@ -92,7 +96,7 @@ const HomePage: React.FC<Props> = (props: Props) => {
             // setInput({});
           }}
         >
-          清空
+          {t.clear}
         </div>
 
         <CopyBox
@@ -100,7 +104,7 @@ const HomePage: React.FC<Props> = (props: Props) => {
             JSON.stringify(inputData?.jsObject || "", null, 2),
           )}
         >
-          <div className="btn">复制JSON</div>
+          <div className="btn">{t.copyJson}</div>
         </CopyBox>
       </div>
 
@@ -120,14 +124,14 @@ const HomePage: React.FC<Props> = (props: Props) => {
         placeholder={initialInput}
         onChange={(d: InputData) => {
           if (d.error) {
-            setError("输入有错,请修改");
+            setHasError(true);
           } else {
-            setError("");
+            setHasError(false);
             setInputData(d);
           }
         }}
         theme="dark"
-        locale={locale}
+        locale={lang === "zh" ? localeZh : localeEn}
         colors={{
           string: "#DAA520", // overrides theme colors with whatever color value you want
         }}
@@ -151,9 +155,9 @@ const HomePage: React.FC<Props> = (props: Props) => {
 
   const mockDataPart = (
     <div>
-      <h3>mock数据</h3>
+      <h3>{t.mockData}</h3>
       <MockDataBox
-        error={error}
+        error={hasError ? t.invalidJson : ""}
         language="json"
         data={inputData?.jsObject}
       ></MockDataBox>
@@ -162,7 +166,7 @@ const HomePage: React.FC<Props> = (props: Props) => {
 
   const downloadPart = (
     <div>
-      <h3>下载生成器代码</h3>
+      <h3>{t.downloadGenerator}</h3>
       <CodeDownloader data={mainCode} fileName="main.ts"></CodeDownloader>
       <CodeDownloader data={utilCode} fileName="convert.ts"></CodeDownloader>
     </div>
@@ -170,7 +174,7 @@ const HomePage: React.FC<Props> = (props: Props) => {
 
   return (
     <div className="HomePage" style={styles.all}>
-      <div className="title">JS 转 TS</div>
+      <div className="title">{t.heading}</div>
       <div className="wrapper" style={styles.wrapper}>
         {inputPart}
         {outputPart}

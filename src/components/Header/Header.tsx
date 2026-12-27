@@ -1,21 +1,35 @@
 import React, { useState } from "react";
+import { useLang } from "../../i18n";
 
 interface HeaderProps {
   currentKey?: string;
 }
 
 const TOOLS = [
-  { key: "ts", label: "⚡ JS转TS", url: "https://holynova.github.io/json_to_ts/" },
-  { key: "combination", label: "🔄 排列组合", url: "https://holynova.github.io/combination/" },
-  { key: "json", label: "📝 JSON格式", url: "https://holynova.github.io/json-formatter/" },
-  { key: "timer", label: "⏰ 火锅计时", url: "https://holynova.github.io/hotpot-timer/" },
-  { key: "namer", label: "📚 古诗起名", url: "https://holynova.github.io/poet-namer/" },
-  { key: "holiday", label: "📅 节假日", url: "https://holynova.github.io/holiday-visualizer/" },
-  { key: "salary", label: "💰 倒推工资", url: "https://holynova.github.io/salary-calculator/" }
-];
+  { key: "ts", url: "https://holynova.github.io/json_to_ts/" },
+  { key: "combination", url: "https://holynova.github.io/combination/" },
+  { key: "json", url: "https://holynova.github.io/json-formatter/" },
+  { key: "timer", url: "https://holynova.github.io/hotpot-timer/" },
+  { key: "namer", url: "https://holynova.github.io/poet-namer/" },
+  { key: "holiday", url: "https://holynova.github.io/holiday-visualizer/" },
+  { key: "salary", url: "https://holynova.github.io/salary-calculator/" }
+] as const;
 
 export const Header: React.FC<HeaderProps> = ({ currentKey }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { lang, setLang, t } = useLang();
+
+  const langToggle = (
+    <button
+      onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+      className="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors"
+      aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
+    >
+      <span className={lang === "en" ? "text-indigo-600 font-semibold" : ""}>EN</span>
+      <span className="mx-1 text-gray-300">/</span>
+      <span className={lang === "zh" ? "text-indigo-600 font-semibold" : ""}>中文</span>
+    </button>
+  );
 
   return (
     <header className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm z-50">
@@ -56,18 +70,20 @@ export const Header: React.FC<HeaderProps> = ({ currentKey }) => {
                     : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
                 }`}
               >
-                {tool.label}
+                {t.tools[tool.key]}
               </a>
             ))}
+            {langToggle}
           </div>
 
           {/* Mobile menu button */}
           <div className="flex items-center lg:hidden">
+            {langToggle}
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none"
             >
-              <span className="sr-only">打开菜单</span>
+              <span className="sr-only">{t.openMenu}</span>
               {isOpen ? (
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -95,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({ currentKey }) => {
                   : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
               }`}
             >
-              {tool.label}
+              {t.tools[tool.key]}
             </a>
           ))}
         </div>
